@@ -1,345 +1,220 @@
-# ⚡ Flutter Autonomous QA Agent
+# Flutter Autonomous QA Agent
 
-### Your App. Your Rules. Zero Blind Spots.
+**Your Flutter codebase deserves more than a handful of happy-path tests.**
 
-**An AI-powered autonomous QA engineer that explores Flutter applications, discovers test scenarios, challenges business logic, hunts UI/UX inconsistencies, and turns hidden bugs into actionable reports.**
+Flutter Autonomous QA is a reusable, AI-agent skill and starter toolkit designed to make testing systematic, source-aware, traceable and evidence-driven. Its defining rule is simple:
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Flutter-Ready-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/AI-Autonomous-8A2BE2?style=for-the-badge&logo=openai&logoColor=white" />
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-Toolkit-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-</p>
+> **Understand the entire codebase. Map every feature. Resolve ambiguity. Then test.**
 
-<p align="center">
-  <b>Explore. Think. Test. Break. Report. Repeat.</b>
-</p>
+It is built for Flutter applications running on Android emulators and physical Android devices, with separate black-box and white-box operating modes.
 
----
+## The non-negotiable workflow
 
-## 🚀 What if your app could test itself?
-
-Traditional testing follows the test cases someone has already written.
-
-But what about the bugs nobody thought to test?
-
-- What happens when someone uploads a 50 MB image?
-- What if a user pastes 10,000 characters into a 100-character field?
-- What happens when the internet disappears during a transaction?
-- What if a button becomes unreachable when the keyboard opens?
-- What if two rapid taps create duplicate records?
-- What if the UI looks perfect on one device but breaks on another?
-- What if a calculation works for normal values but fails at the boundaries?
-
-**Flutter Autonomous QA Agent is designed to investigate these questions automatically.**
-
-Give it access to an authorized Flutter application, and it can inspect the available screens, discover interactive components, generate relevant test cases, execute supported tests, capture evidence and produce detailed HTML reports.
-
-The goal isn't simply to verify that your app works.
-
-**The goal is to discover how, where and why it might fail.**
-
----
-
-## 🧠 Meet Your AI QA Team
-
-One agent. Multiple testing disciplines.
-
-| Testing intelligence | What it investigates |
-|---|---|
-| 🧪 Functional QA | Buttons, forms, navigation and complete workflows |
-| 🧮 Logic QA | Calculations, business rules and boundary conditions |
-| 🎨 UI QA | Layout, spacing, alignment, overflow and responsiveness |
-| 💎 UX QA | Loading states, feedback, usability and user journeys |
-| 🖼️ Visual QA | Screenshots, visual inconsistencies and regressions |
-| ♿ Accessibility QA | Labels, contrast, touch targets and text scaling |
-| 🔐 Security QA | Safe input handling, permissions and privacy checks |
-| 🌐 Network QA | Offline behavior, API failures, retries and interruptions |
-
-### 1. Functional Testing
-
-Every button deserves to be questioned.
-
-- Does it perform the intended action?
-- Does navigation lead to the correct screen?
-- Can users submit incomplete forms?
-- Can actions accidentally execute twice?
-- Does the application preserve state correctly?
-
-### 2. Logic & Validation Testing
-
-Don't just test normal inputs. Test the boundaries.
-
-| Scenario | Example |
-|---|---|
-| Empty input | Submit without entering anything |
-| Minimum length | Enter fewer characters than allowed |
-| Maximum length | Enter exactly the permitted number |
-| Overflow | Paste 10,000 characters |
-| Invalid format | Enter malformed email |
-| Numeric boundaries | Test zero, negative and maximum values |
-| Duplicate actions | Tap Submit repeatedly |
-| Invalid transitions | Attempt an unsupported status change |
-
-### 3. Image & File Upload Testing
-
-Your upload functionality deserves more than one successful test.
-
-- JPG, JPEG and PNG validation
-- Unsupported file formats
-- File size restrictions
-- Maximum image dimensions
-- Maximum upload count
-- Corrupted images
-- Duplicate images
-- Empty files
-- Permission denial
-- Upload cancellation
-- Network interruption and retry
-
-### 4. UI & Responsive Testing
-
-A beautiful interface should remain beautiful everywhere.
-
-- Different screen dimensions
-- Portrait and landscape layouts
-- Small and large font settings
-- Light and dark themes
-- Keyboard visibility
-- Safe-area handling
-- Text and button overlap
-- Image scaling and cropping
-- Scrolling and overflow
-- Dialog and bottom-sheet layouts
-
-### 5. UX Testing
-
-An application isn't complete just because its buttons work.
-
-The agent investigates:
-
-- Is there a loading indicator?
-- Does the user receive confirmation?
-- Are error messages understandable?
-- Are empty states informative?
-- Can users recover from failed operations?
-- Is accidental submission prevented?
-- Is navigation predictable?
-
----
-
-## ⚙️ How It Works
-
-The agent follows a structured QA lifecycle.
-
-\`\`\`mermaid
+```mermaid
 flowchart TD
-    A["Flutter Application"] --> B["Environment Discovery"]
-    B --> C["Screen Exploration"]
-    C --> D["UI Component Discovery"]
-    D --> E["AI Test Generation"]
-    E --> F["Test Execution"]
-    F --> G["Failure Verification"]
-    G --> H["Evidence Collection"]
-    H --> I["HTML QA Report"]
-\`\`\`
+  A["Receive Flutter repository / APK"] --> B["Deep source-code audit"]
+  B --> C["File inventory + architecture map"]
+  C --> D["Complete feature catalogue"]
+  D --> E["Runtime screen and workflow discovery"]
+  E --> F["Feature-to-test traceability matrix"]
+  F --> G["Identify ambiguities"]
+  G --> H{"Clarifications resolved?"}
+  H -- "No: ask user / mark blocked" --> G
+  H -- "Yes / approved provisional scope" --> I["Generate full test campaign"]
+  I --> J["Execute tests safely"]
+  J --> K["Reproduce and verify findings"]
+  K --> L["Evidence-rich HTML + JSON report"]
+```
 
-### The testing lifecycle
+**The agent must not jump directly into UI clicking.** It first inventories the codebase, traces each feature through its implementation and dependencies, and records what it has and has not inspected. Every discovered feature must appear in the feature catalogue and feature-to-test matrix—even when a test is blocked or not applicable.
 
-| Stage | Responsibility |
+## What it audits
+
+| Area | What gets mapped |
 |---|---|
-| 01 — Discover | Identify application screens and workflows |
-| 02 — Inspect | Understand components, inputs and navigation |
-| 03 — Generate | Create relevant positive, negative and boundary tests |
-| 04 — Execute | Run tests using configured automation tools |
-| 05 — Verify | Reproduce and investigate failures |
-| 06 — Document | Capture screenshots, logs and observations |
-| 07 — Report | Generate detailed HTML and JSON reports |
+| Codebase | Source files, configs, assets, tests and generated-code references |
+| Architecture | Startup, dependency injection, state management and app layers |
+| Navigation | Routes, guards, deep links, screens and navigation paths |
+| Features | User actions, forms, workflows, hidden and partial features |
+| Data/backend | Models, repositories, services, endpoints and persistence |
+| Platform | Permissions, camera/media, location, notifications and channels |
+| Quality | Existing tests, TODOs, missing wiring and orphaned code |
 
-The agent distinguishes confirmed defects, suspected defects, blocked tests and UX recommendations. It never claims a test passed simply because it was generated.
+## What it tests
 
----
+- **Functional:** buttons, navigation, forms, authentication, search and workflows.
+- **Business logic:** calculations, boundaries, duplicate actions, state transitions and data consistency.
+- **Validation:** required fields, min/max lengths, malformed input, Unicode and paste behavior.
+- **Uploads:** file types, actual file content where possible, size, dimensions, count, permissions, cancellation, retry and interruption.
+- **UI:** overflow, clipping, overlap, spacing, typography, image crop, safe areas, keyboard and responsive layouts.
+- **UX:** loading, success/error feedback, empty states, recovery, discoverability and consistency.
+- **Accessibility:** semantics, labels, contrast, touch targets, focus order and text scaling.
+- **Network/API:** offline, timeout, server errors, retries and duplicate requests.
+- **Visual regression:** controlled screenshot baselines and differences.
+- **Security/privacy:** safe permission, session and sensitive-data checks within authorized scope.
 
-## 🏗️ Architecture
+The agent does not invent limits or requirements. If the codebase does not establish an image-size limit, text-field length, duplicate policy or business rule, it asks the user and records the answer.
 
-\`\`\`
-Flutter Autonomous QA Agent
-│
+## The built-in quality references
+
+| Reference | Purpose |
+|---|---|
+| `DEEP-CODEBASE-AUDIT.md` | Mandatory source-first audit and completeness gate |
+| `FEATURE-TO-TEST-MATRIX.md` | Feature-level test traceability |
+| `AMBIGUITY-AND-USER-CLARIFICATION.md` | Questions and approval checkpoint |
+| `advanced-test-case-library.md` | Upload, form, UI, UX, logic and accessibility scenarios |
+| `test-case-library.md` | Test design techniques and schema |
+| `ui-ux-standards.md` | UI/UX and accessibility review |
+| `ANTI-SLOP-FLUTTER-UI-AUDIT.md` | Purpose-led design quality and Flutter visual checks |
+| `bug-severity-guide.md` | Severity, priority and finding format |
+| `UPSTREAM-TOOLS-AND-LICENSES.md` | Attribution and integration notes |
+
+### Anti-Slop design review
+
+This skill adapts the design-quality principles of [Anti-Slop](https://github.com/miqdadbadjuber/anti-slop): a filter against generic, purposeless interface patterns—not a prescribed aesthetic. The Flutter adaptation checks intentionality, functional completeness, content-driven composition, resilience and evidence.
+
+### UI Review Agent-inspired deterministic UI checks
+
+This skill also adapts useful patterns from [UI Review Agent](https://github.com/MartinCastroAlvarez/ui-review-agent): deterministic layout checks first, accessibility review, controlled screenshot comparisons, optional AI visual critique and evidence-rich reports.
+
+**Important distinction:** UI Review Agent is a browser/Playwright web UI reviewer. It is not a Flutter-native device runner. Its techniques are adapted to Flutter using Flutter layout diagnostics, Semantics/accessibility testing, Android device screenshots, golden tests and ADB/Maestro/Patrol.
+
+See `references/UPSTREAM-TOOLS-AND-LICENSES.md` for attribution and reuse notes.
+
+## Architecture and tools
+
+| Tool | Role |
+|---|---|
+| ADB | Android device discovery, install/launch, screenshots and logs |
+| Maestro | Black-box mobile UI flows |
+| Patrol | Flutter-aware end-to-end and native interactions |
+| Flutter Test | Widget and integration tests |
+| Dart Test | Isolated Dart logic |
+| Flutter Analyze | Static analysis |
+| Python | Orchestration, evidence processing and reporting |
+| Pillow / image diff | Screenshot comparison |
+| Jinja2 | HTML report generation |
+
+Only use tools that are actually installed and available. Do not claim a tool or check ran when it did not.
+
+## Repository structure
+
+```text
+.
 ├── SKILL.md
-│   └── AI Agent Instructions & Execution Rules
-│
+├── AGENTS.md
+├── README.md
+├── README-UPGRADE-NOTES.md
 ├── references/
-│   ├── test-case-library.md
+│   ├── DEEP-CODEBASE-AUDIT.md
+│   ├── FEATURE-TO-TEST-MATRIX.md
+│   ├── AMBIGUITY-AND-USER-CLARIFICATION.md
+│   ├── ANTI-SLOP-FLUTTER-UI-AUDIT.md
+│   ├── UPSTREAM-TOOLS-AND-LICENSES.md
 │   ├── advanced-test-case-library.md
+│   ├── test-case-library.md
 │   ├── ui-ux-standards.md
 │   └── bug-severity-guide.md
-│
 ├── scripts/
 │   ├── device_check.py
 │   ├── capture_screenshot.py
 │   └── generate_report.py
-│
 └── examples/
     └── results.example.json
-\`\`\`
+```
 
-### Technology ecosystem
+## Install the skill
 
-| Technology | Purpose |
-|---|---|
-| Flutter & Dart | Application under test |
-| Python | QA utilities and report generation |
-| Android Debug Bridge | Device communication |
-| Maestro | UI automation |
-| Patrol | Flutter-aware integration testing |
-| Flutter Test | Widget and integration testing |
-| Dart Test | Business logic testing |
-| HTML & JSON | Test reporting and evidence |
+Clone the repository:
 
-Tools are optional integrations. The agent uses the tools configured in its environment.
+```powershell
+git clone https://github.com/CodeByAliReza/Flutter-QA-Agent-skill.git
+cd Flutter-QA-Agent-skill
+```
 
----
+Copy the entire folder into your agent's skills directory, preserving `SKILL.md` and `references/`. Register/enable it according to your agent framework.
 
-## 📊 Reporting That Developers Can Actually Use
+For agents that read project-level instructions, keep `AGENTS.md` in the Flutter application repository root (or merge its instructions into your existing agent entry-point file). It routes the agent through the mandatory audit and clarification gates.
 
-Finding a bug is only half the job.
-
-Developers need to understand what happened, how to reproduce it and why it matters.
-
-The reporting toolkit supports:
-
-- Test execution summaries
-- PASS / FAIL / BLOCKED / SKIPPED statuses
-- Severity and priority classification
-- Reproduction steps
-- Expected versus actual behavior
-- Screenshot evidence
-- Environment information
-- Test coverage and limitations
-
-**The objective: Turn testing results into actionable engineering decisions.**
-
----
-
-## 💻 Getting Started — Windows
-
-### Prerequisites
+## Windows prerequisites
 
 - Python 3.10+
-- Android Studio
-- Android SDK Platform-Tools
-- Android emulator or Android device
-- Flutter and Dart SDK (for source-level testing)
+- Android Studio and Android SDK Platform-Tools
+- Android emulator or USB-debugging-enabled Android device
+- Flutter and Dart SDK for white-box tests
+- Optional Maestro and Patrol
 
-Optional:
-- Maestro
-- Patrol
+Check device connectivity:
 
-### 1. Clone the repository
-
-\`\`\`powershell
-git clone https://github.com/CodeByAliReza/Flutter-QA-Agent-skill.git
-
-cd Flutter-QA-Agent-skill
-\`\`\`
-
-### 2. Check Android connectivity
-
-\`\`\`powershell
+```powershell
 adb version
 adb devices -l
-\`\`\`
+python scripts\device_check.py
+```
 
-### 3. Check your device
+Capture a screenshot:
 
-\`\`\`powershell
-python scripts/device_check.py
-\`\`\`
+```powershell
+python scripts\capture_screenshot.py --name home-screen
+```
 
-### 4. Capture a screenshot
+For multiple devices:
 
-\`\`\`powershell
-python scripts/capture_screenshot.py --name home-screen
-\`\`\`
+```powershell
+python scripts\capture_screenshot.py --serial emulator-5554 --name home-screen
+```
 
-For a specific device:
+Generate a sample HTML report:
 
-\`\`\`powershell
-python scripts/capture_screenshot.py --serial emulator-5554 --name home-screen
-\`\`\`
+```powershell
+Copy-Item examples\results.example.json results.json
+python scripts\generate_report.py --input results.json --output report.html
+```
 
-### 5. Generate an HTML report
+## Report outputs
 
-\`\`\`powershell
-Copy-Item examples/results.example.json results.json
+The intended complete campaign produces:
+- `audit/`: project profile, file inventory, architecture, features, routes, APIs, permissions and open questions.
+- `test-plan/`: feature-to-test traceability matrix and generated cases.
+- `report.html`: human-readable findings and evidence.
+- `results.json`: machine-readable test outcomes.
+- `screenshots/` and `logs/`: evidence.
+- Visual diffs and execution trace where supported.
 
-python scripts/generate_report.py --input results.json --output report.html
-\`\`\`
+Statuses include PASS, FAIL, BLOCKED, SKIPPED, NOT_EXECUTED, INCONCLUSIVE and NEEDS_REQUIREMENT. Generated tests and executed tests are counted separately.
 
-Open `report.html` in your browser.
+## Safety and trust
 
-**Note:** The repository currently provides the skill specification and starter utilities. Full autonomous exploration and test execution require an AI agent runtime with device-control and automation integrations.
+- Test only apps and environments you are authorized to test.
+- Prefer test accounts, staging builds and synthetic data.
+- Do not submit real payments, delete production data or send external messages during autonomous exploration.
+- Stop before irreversible actions unless explicitly authorized.
+- Redact credentials and personal data from screenshots and logs.
+- Mark incomplete audits as PARTIAL.
+- Keep confirmed defects separate from suspected defects and subjective UX recommendations.
 
----
+## Current implementation status
 
-## 🎯 Project Roadmap
+This repository is a **skill specification and starter toolkit**, not yet a fully autonomous runtime. The reference files enforce the audit, feature-mapping, clarification and reporting process; the helper scripts perform basic ADB preflight, screenshot capture and sample HTML report generation. Full autonomous discovery/execution requires an AI agent runtime and configured device automation tools.
 
-This project is being developed towards a genuinely autonomous mobile QA system.
+## Contributing
 
-- [x] Define autonomous QA agent instructions
-- [x] Functional and business logic test libraries
-- [x] UI/UX testing standards
-- [x] Image upload and text validation scenarios
-- [x] Bug severity classification
-- [x] Android device preflight utility
-- [x] Screenshot capture utility
-- [x] HTML report generator
-- [ ] Automated APK installation and launch
-- [ ] Autonomous screen and component discovery
-- [ ] AI-generated app-specific test cases
-- [ ] Automated test execution through Maestro/Patrol
-- [ ] Multi-device test orchestration
-- [ ] Automated visual regression detection
-- [ ] Advanced AI-powered failure analysis
-- [ ] Interactive HTML dashboard
+Issues and pull requests are welcome—especially for:
+- Better Flutter source-code inventory and feature extraction.
+- Improved route/API/state dependency mapping.
+- More test patterns for Flutter packages and platform plugins.
+- Deterministic layout/accessibility/visual checks.
+- Better device matrix and report evidence.
+- Demonstrations using safe sample Flutter applications.
 
----
+## Credits
 
-## 🤝 Contributions
+Inspired by the QA and UI-quality ideas in:
+- [Anti-Slop](https://github.com/miqdadbadjuber/anti-slop)
+- [UI Review Agent](https://github.com/MartinCastroAlvarez/ui-review-agent)
 
-Have an idea? Found a bug? Want to improve the testing engine?
-
-Contributions are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your improvement.
-4. Add relevant tests or documentation.
-5. Submit a Pull Request.
-
-Every contribution helps make mobile application testing smarter.
+Please consult the upstream repositories and preserve their licensing and attribution when reusing their code or substantial text.
 
 ---
 
-## 🌟 The Vision
-
-We believe quality assurance should not depend entirely on how many test cases a human remembers to write.
-
-Software should be challenged intelligently, continuously and systematically.
-
-This project aims to move beyond traditional scripted testing towards an AI agent capable of understanding an application, discovering potential failure points and investigating them independently.
-
-**Because a successful app isn't one that works only when everything goes right.**
-
-**It's one that continues to behave correctly when things go wrong.**
-
----
-
-<p align="center">
-  <h2>⚡ Don't just test your app. Challenge it.</h2>
-  <b>Flutter Autonomous QA Agent</b>
-  <br/>
-  Built for developers who refuse to ship blind.
-  <br/><br/>
-  ⭐ If you find this project useful, consider giving it a star!
-</p>
+**Do not test a few screens and call it done. Audit the code. Map the features. Ask what is unclear. Then test every reachable, relevant path you can safely verify.**
