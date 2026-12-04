@@ -183,6 +183,20 @@ The intended complete campaign produces:
 
 Statuses include PASS, FAIL, BLOCKED, SKIPPED, NOT_EXECUTED, INCONCLUSIVE and NEEDS_REQUIREMENT. Generated tests and executed tests are counted separately.
 
+## Bundled upstream UI-quality references
+
+The repository includes selected upstream Anti-Slop files under `vendor/anti-slop/`:
+
+- `antislop.md` — core purpose filter and delivery gate.
+- `skills/antislop-ui/SKILL.md` — visual composition and component review.
+- `skills/antislop-human/SKILL.md` — accessibility, contrast, focus and human factors.
+- `skills/antislop-layoutmobile/SKILL.md` — responsive/mobile layout guidance.
+- Related MIT license notices are included alongside the bundled material.
+
+It also includes `vendor/ui-review-agent/REFERENCE.md`, which adapts its deterministic layout, accessibility, screenshot-diff, evidence and safe-exploration ideas to Flutter. The upstream UI Review Agent itself is Playwright/browser-oriented; its runtime is **not** a drop-in Flutter native tester. Its MIT license notice is included.
+
+See `references/UPSTREAM-TOOLS-AND-LICENSES.md` for source links and integration boundaries.
+
 ## Safety and trust
 
 - Test only apps and environments you are authorized to test.
