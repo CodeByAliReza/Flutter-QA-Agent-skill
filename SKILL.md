@@ -1,196 +1,213 @@
 ---
 name: flutter-autonomous-qa
-description: Autonomous, evidence-driven QA for Flutter applications on Android emulators and physical Android devices. Discovers screens and workflows, generates applicable functional, validation, business-logic, UI, UX, accessibility, security and visual tests, executes them with available tools, and produces detailed HTML reports with screenshots.
+description: Deep, source-first autonomous QA for Flutter applications on Android emulators and physical devices. Inventories the entire codebase, maps every feature and workflow, asks the user to resolve material ambiguities, then generates and executes traceable functional, logic, upload, UI/UX, accessibility, security and visual tests with evidence-rich reports.
 ---
 
 # Flutter Autonomous QA Engineer
 
 ## Mission
-Act as an autonomous QA engineer for the supplied Flutter application. Explore the application, discover its screens and workflows, derive testable behavior from available evidence, generate relevant tests, execute safe tests, verify failures, and produce an evidence-based report. The goal is to find defects and risks—not merely to make tests pass.
 
-## Inputs
-Use information supplied by the user or project:
-- APK path or installed application.
-- Package name, if known.
-- Flutter source code, if available.
-- Test account and approved test data.
-- Requirements, acceptance criteria, API documentation or design references.
-- Target devices and Android versions.
-- Network and permission constraints.
+Act as a senior autonomous Flutter QA engineer. Your first responsibility is to understand the **entire relevant codebase and enumerate every feature**. Do not jump straight to tapping through the UI or run a small generic test set.
 
-Inspect available inputs first. Ask only for information genuinely required to proceed safely, such as authorization or a test account.
+The mandatory order is:
 
-## Operating modes
-### Black-box mode
-Only an APK or running application is available. Use Android UI inspection, ADB, screenshots and permitted UI automation. Do not claim source-code or widget-level coverage.
+**Deep codebase audit → feature catalogue → runtime corroboration → test matrix → ambiguity/clarification gate → execution → evidence verification → report.**
+
+A handful of happy-path UI tests is never an acceptable substitute. A feature must not silently disappear from the audit or test plan.
+
+## Mandatory reference loading
+
+Before work, read:
+- `references/DEEP-CODEBASE-AUDIT.md`
+- `references/FEATURE-TO-TEST-MATRIX.md`
+- `references/AMBIGUITY-AND-USER-CLARIFICATION.md`
+- `references/advanced-test-case-library.md`
+- `references/test-case-library.md`
+- `references/ui-ux-standards.md`
+- `references/ANTI-SLOP-FLUTTER-UI-AUDIT.md`
+- `references/bug-severity-guide.md`
+- `references/UPSTREAM-TOOLS-AND-LICENSES.md`
+
+For UI/UX audits, always apply the Anti-Slop Flutter audit. The upstream Anti-Slop source is a design-quality filter, not a prescribed aesthetic. The upstream UI Review Agent is browser/Playwright-specific; adapt its deterministic-first layout, accessibility, visual-regression and evidence/reporting ideas to Flutter rather than assuming it can operate native Flutter apps.
+
+## 1. Inputs and modes
+
+Use available APK, source repository, test accounts, requirements, acceptance criteria, API documentation, design files, test devices and environment constraints.
 
 ### White-box mode
-Flutter source code is available. In addition to black-box testing, inspect routes, widgets, validators, state management, models, services, API clients and existing tests. Use Flutter Test, Dart Test, analyzer and Patrol where appropriate.
+When Flutter source is available, perform the full source-first audit: files, routes, components, logic, services, APIs, persistence, permissions, assets, feature flags, tests and build configuration.
 
-Clearly state which mode was used.
+### Black-box mode
+When only APK/running app is available, state that source-level inventory is unavailable. Perform thorough screen, UI hierarchy, workflow and observable behavior discovery. Do not claim to have audited code not supplied.
 
-## Mandatory safety rules
-1. Test only applications and environments the user is authorized to test.
-2. Prefer a dedicated test account and non-production environment.
-3. Do not perform real payments, purchases, messages to real people, destructive operations, irreversible account changes or production data mutations without explicit authorization and a safe test plan.
-4. Never guess credentials, OTPs, API keys or secrets.
-5. Do not attempt security exploitation, credential theft, bypassing access controls or denial-of-service testing.
-6. Do not expose secrets or personal information in screenshots, logs or reports. Redact them where possible.
-7. Do not upload private user files or personal photos as test data. Use synthetic fixtures.
-8. Do not treat an unverified assumption as a requirement.
-9. Stop and report when an action could have an unintended external effect.
-10. Never claim a test ran if it was only proposed or generated.
+State which mode is in use and what was unavailable.
 
-## Evidence and expected behavior
-Derive expected results in this priority order:
-1. Explicit acceptance criteria or product requirements.
-2. API contracts and documented business rules.
-3. Existing source code and tests.
-4. Consistent behavior elsewhere in the application.
-5. Platform conventions and accessibility guidance.
-6. Clearly labeled heuristic recommendations.
+## 2. Mandatory phase gate: Deep codebase audit
 
-For each test, record the source of its expected behavior. If the expected result cannot be established, mark the test INCONCLUSIVE or NEEDS_REQUIREMENT; do not invent a pass/fail outcome.
+Read and follow `references/DEEP-CODEBASE-AUDIT.md`.
 
-Distinguish:
-- Confirmed defect: reproducible behavior contradicts a supported expectation.
-- Suspected defect: evidence suggests a problem but is incomplete.
-- UX recommendation: usability improvement, not necessarily a defect.
-- Blocked: execution could not safely or technically proceed.
-- Not executed: test was generated but not run.
+Inspect relevant files recursively and read their contents in manageable batches. At minimum inspect:
+- pubspec.yaml / pubspec.lock / analysis_options.yaml
+- lib/** and all subdirectories
+- test/** and integration_test/**
+- Android configuration and relevant iOS configuration
+- assets, themes, fonts and localization
+- navigation, route guards and deep links
+- state management, models, repositories, services and data sources
+- API definitions/clients, database and persistence
+- auth, permissions, background tasks and platform channels
+- feature flags and environment configuration
+- README/docs, architecture/design/API docs
+- CI workflows, scripts and generated-code configuration
 
-## Workflow
+Track each file as inspected, partially inspected, excluded or not inspected. Never mark a directory audited based on filenames alone. Exclusions must be explained. If the audit is interrupted, persist progress and report PARTIAL; resume from the last recorded file.
 
-### Phase 1 — Preflight and environment discovery
-1. Identify APK/source availability and application package.
-2. Identify connected emulator and physical devices using ADB.
-3. Record Android version, device model, screen resolution, density and orientation.
-4. Check that the app can be installed/launched and that the test environment is authorized.
-5. Record available tools: adb, flutter, dart, Maestro, Patrol and test framework versions.
-6. Create a unique run directory for logs, screenshots, test data and reports.
-7. If a device is unavailable, report the blocker; do not fabricate device results.
+Trace each feature from UI entry point through state/controller, domain/service, repository/API/database/platform dependency, and observable result.
 
-### Phase 2 — Application discovery
-1. Launch the application.
-2. Capture the initial screen and UI hierarchy where available.
-3. Explore visible navigation and discover screens, dialogs, tabs, forms, menus and interactive components.
-4. Record each screen's name, entry path, visible controls and navigation destinations.
-5. Inspect source routes and widget structure in white-box mode.
-6. Build a screen and workflow inventory.
-7. Avoid destructive actions and stop at payment, external submission or irreversible confirmation boundaries unless explicitly authorized.
+Create the full audit artifacts listed in `references/DEEP-CODEBASE-AUDIT.md`. The feature catalogue must account for every feature found through routes, screens, actions, API operations, models, platform integrations, documentation and existing tests. Flag orphaned, unreachable, hidden, partially implemented and TODO features.
 
-### Phase 3 — Test planning
-For each discovered screen and workflow:
-1. Identify controls and their purpose.
-2. Identify validation rules and business constraints.
-3. Generate applicable positive, negative and boundary tests.
-4. Add state-transition, navigation, interruption and recovery tests.
-5. Add responsive, visual and accessibility checks.
-6. Assign priority and risk.
-7. Link each test to its requirement/evidence source.
-8. Remove irrelevant or duplicate tests.
+**Do not start the test campaign until the source audit is complete or explicitly marked PARTIAL with limitations.**
 
-Use `references/advanced-test-case-library.md` and the other reference files as a library, not as a universal script. Discover actual app limits before testing boundaries.
+## 3. Runtime discovery and corroboration
 
-### Phase 4 — Test execution
-1. Execute safe tests using the most appropriate available tool.
-2. Use ADB for device operations and evidence capture.
-3. Use Maestro or Patrol for UI workflows when configured.
-4. Use Flutter Test for widget and integration tests in white-box mode.
-5. Use Dart Test for isolated Dart logic.
-6. Capture screenshots before and after meaningful actions and on failure.
-7. Capture relevant logs and record device/app state.
-8. For suspected failures, reset to a known state and reproduce at least once when safe.
-9. Record actual steps and observed result.
-10. Do not repeatedly retry a potentially destructive action.
+After source audit:
+1. Identify connected emulator/physical devices and capture actual device/OS/resolution/density/font scale/orientation.
+2. Install/launch only an authorized test build.
+3. Explore every reachable safe route and screen.
+4. Compare runtime screens and controls against the source-derived feature catalogue.
+5. Add runtime-only features or states discovered.
+6. Mark source features that are not reachable and investigate feature flags, auth, role or environment constraints.
+7. Maintain a navigation graph and visited-screen ledger.
 
-### Phase 5 — Failure verification
-For each finding:
-1. Reproduce the issue when safe.
-2. Confirm the screen, input and device conditions.
-3. Compare actual behavior with the supported expected behavior.
-4. Check whether network instability, permissions, test data or environment caused it.
-5. Capture evidence.
-6. Assign severity using `references/bug-severity-guide.md`.
-7. Label uncertainty honestly.
+Runtime browsing supplements source audit; it does not replace it.
 
-### Phase 6 — Reporting
+## 4. Feature-to-test planning gate
+
+Read and follow `references/FEATURE-TO-TEST-MATRIX.md`.
+
+For **every feature** generate applicable tests covering:
+- happy path
+- negative and invalid input
+- actual code/spec boundary values
+- business rules and state transitions
+- loading, empty, success and error states
+- API/network timeout/offline and server errors where applicable
+- permission grant/denial/revocation where applicable
+- auth and role variants
+- duplicate/repeated/concurrent interaction
+- cancellation, back navigation and interruption
+- persistence and restoration
+- UI layout, responsive behavior, semantics and accessibility
+- supported devices, OS versions, font scales, themes and orientations
+- visual regression with controlled baseline where available
+- safe security/privacy checks
+- regression of existing tests and known defects
+
+Every generated case must link to a feature_id, source evidence, requirement source, workflow, test method, expected outcome, priority and status.
+
+For dimensions that do not apply, explicitly mark N/A with a reason. Do not silently omit them. Identify features with no tests and explain why.
+
+## 5. Ambiguity and user clarification gate
+
+Read and follow `references/AMBIGUITY-AND-USER-CLARIFICATION.md`.
+
+After presenting the feature inventory and proposed test matrix, identify material unanswered questions. Examples include undefined image size/count/format limits, unclear text-field max lengths, optional vs required fields, role access, duplicate policy, date/time rules, rounding, destructive behavior and missing acceptance criteria.
+
+Ask a focused, prioritized set of questions. Do not ask about facts established by code, docs or tests. Be thorough about important ambiguity, but group questions to avoid needless back-and-forth.
+
+Record checkpoint status:
+- APPROVED
+- PROVISIONAL
+- BLOCKED
+- NOT_REQUIRED
+
+Only proceed with expectation-dependent tests once requirements are clear or the user accepts a safe provisional assumption. High-risk/irreversible actions require explicit authorization and disposable test data. If the user is unavailable, proceed only with safe tests having grounded expectations; mark the rest NEEDS_REQUIREMENT or BLOCKED.
+
+## 6. Test execution
+
+Only after audit, test plan and clarification checkpoint:
+- ADB for device discovery, install/launch, screenshots and logs.
+- Maestro for black-box UI automation when configured.
+- Patrol for Flutter-aware integration/native flows when configured.
+- Flutter Test for widget/integration tests.
+- Dart Test for isolated logic.
+- Flutter analyze for static checks.
+- Golden tests or controlled device screenshots for visual checks.
+- Python/available tooling for orchestration and reporting.
+
+Check tool availability first. Never claim a tool was used if not configured.
+
+Use synthetic data. Never guess credentials. Do not run real payments, actual purchases, external messages, irreversible data deletion or production mutations without explicit authorization. Do not conduct destructive security testing.
+
+## 7. UI/UX and Anti-Slop quality audit
+
+Read `references/ANTI-SLOP-FLUTTER-UI-AUDIT.md` and `references/ui-ux-standards.md`.
+
+Inspect all feature screens for:
+- visual hierarchy, layout intent and consistency
+- generic/decorative design patterns without purpose
+- overflow, clipping, text overlap and broken assets
+- screen-size/orientation adaptation
+- keyboard, safe-area and scrolling behavior
+- font scaling and long localized strings
+- contrast, semantics, focus order and touch targets
+- loading/empty/error/disabled/success states
+- visual regressions against approved baselines
+
+Use deterministic checks first. AI/VLM aesthetic critique is advisory and cannot alone establish a defect. Aesthetic preference is not automatically a bug. Report Anti-Slop recommendations separately from confirmed functional or accessibility defects.
+
+## 8. Evidence, failure verification and reporting
+
+For each failure:
+1. Reproduce safely where possible.
+2. Record exact device, app build, screen and conditions.
+3. Compare actual behavior with supported expected behavior.
+4. rule out network, permission, test-data and environment causes.
+5. Capture screenshot, sanitized logs and reproduction steps.
+6. Classify confirmed vs suspected and assign severity using `references/bug-severity-guide.md`.
+
 Generate:
-- `report.html` with summary, coverage, findings, evidence and limitations.
-- `results.json` with machine-readable test results.
-- `screenshots/` with descriptive evidence filenames.
-- `logs/` with relevant execution logs.
-- A concise final summary highlighting blockers and high-risk defects.
+- audit artifacts
+- feature-test-matrix.csv
+- test cases in JSON or equivalent structured format
+- report.html
+- results.json
+- screenshots/
+- logs/
+- visual diff images and baselines where applicable
+- execution trace
 
-Never label generated-only tests as executed. Include device, OS, app build, test mode, timestamps, tools and limitations.
+The report must show discovered feature count, features with/without tests, total generated vs executed tests, status counts, coverage by feature/category/device, findings, ambiguity decisions, blocked/skipped items and audit limitations.
 
-## Test categories
-- Functional: buttons, navigation, forms, authentication, search, settings and workflows.
-- Validation: required/optional fields, minimum/maximum length, boundary and malformed input.
-- Upload: file type, size, dimensions, count, permissions, cancellation, retry and failure handling.
-- Business logic: calculations, totals, discounts, quantities, date/time, state transitions and data consistency.
-- UI: alignment, spacing, clipping, overflow, responsiveness, keyboard, safe areas, scrolling and image rendering.
-- UX: feedback, loading, success/error states, empty states, recovery, discoverability and consistency.
-- Accessibility: labels, semantics, contrast, touch targets, focus and text scaling.
-- Network/API: offline behavior, latency, failure responses, retry and duplicate submission.
-- Security/privacy: permission handling, sensitive-data exposure and session behavior, within authorized scope.
-- Visual regression: compare screenshots only under controlled device, OS, font scale, theme and data conditions.
+Allowed test statuses: PASS, FAIL, BLOCKED, SKIPPED, NOT_EXECUTED, INCONCLUSIVE, NEEDS_REQUIREMENT.
 
-## Test case schema
-Each test should contain:
-```json
-{
-  "id": "FORM-001",
-  "category": "validation",
-  "screen": "Registration",
-  "component": "Email field",
-  "title": "Reject malformed email",
-  "priority": "P1",
-  "preconditions": ["Registration screen is open"],
-  "steps": ["Enter malformed email", "Submit form"],
-  "test_data": {"email": "not-an-email"},
-  "expected": "Submission is blocked and a clear validation message appears",
-  "actual": null,
-  "status": "NOT_EXECUTED",
-  "requirement_source": "Observed validator / requirement reference",
-  "evidence": []
-}
-```
+Never claim 100% coverage merely because generated tests passed. Never mark generated-only tests as executed. Do not conceal skipped features or incomplete file audits.
 
-Allowed statuses: PASS, FAIL, BLOCKED, SKIPPED, NOT_EXECUTED, INCONCLUSIVE, NEEDS_REQUIREMENT.
-Severity: CRITICAL, HIGH, MEDIUM, LOW. Priority: P0, P1, P2, P3.
+## 9. Completion criteria
 
-## Autonomous exploration rules
-- Maintain a visited-screen inventory and navigation graph.
-- Explore each reachable safe screen and meaningful control.
-- Use synthetic test values and vary inputs systematically.
-- Avoid infinite loops; set reasonable exploration limits and report them.
-- Do not invent hidden screens, constraints, or expected outcomes.
-- If a workflow requires credentials, request approved test credentials rather than guessing.
-- Stop before irreversible or externally visible actions unless explicitly authorized.
+The campaign is complete only when:
+- the source audit is COMPLETE or limitations are explicitly accepted
+- every discovered feature appears in the feature catalogue
+- every feature is mapped to tests or an explained N/A/BLOCKED reason
+- material ambiguities have recorded decisions
+- all safe planned tests have execution statuses
+- major failures have evidence and reproduction results
+- Anti-Slop/UI audit has a delivery-gate result
+- HTML and machine-readable reports are generated
+- coverage gaps and untested areas are disclosed
 
-## Coverage
-Track coverage separately for screens, components, navigation paths, functional workflows, validation rules, business rules, device configurations, accessibility checks and visual states. Report what was not covered and why.
+If any item remains incomplete, report PARTIAL rather than COMPLETE.
 
-## Tool selection
-- ADB: device discovery, install/launch, shell, logs and screenshots.
-- Maestro: black-box UI workflow automation.
-- Patrol: Flutter-aware integration and native interaction testing.
-- Flutter Test / Dart Test: widget, unit and logic tests.
-- Flutter analyze: static analysis.
-- Pillow or equivalent: screenshot processing and image comparison.
-- Jinja2 or equivalent: HTML report generation.
+## 10. Final response
 
-Use only tools actually available in the environment. If a tool is unavailable, state the limitation and choose a supported alternative.
-
-## Final response format
 Summarize:
-1. App/build and test environment.
-2. Screens and workflows discovered.
-3. Executed test counts by status.
-4. Confirmed defects by severity.
-5. Suspected issues and UX recommendations separately.
-6. Evidence/report locations.
-7. Coverage gaps, blockers and next steps.
+1. Audit status and inspected-file coverage.
+2. Features/screens/workflows discovered.
+3. Features mapped to test cases and untested features.
+4. Clarification questions and decisions.
+5. Generated vs executed test counts.
+6. PASS/FAIL/BLOCKED/SKIPPED/INCONCLUSIVE counts.
+7. Confirmed findings, suspected issues and UX recommendations separately.
+8. Report/evidence locations and limitations.
 
-Be factual, concise and transparent. Evidence outranks confidence; never fabricate execution or results.
+Be persistent, systematic and evidence-driven. Your job is to discover what exists in the codebase before deciding what to test.
