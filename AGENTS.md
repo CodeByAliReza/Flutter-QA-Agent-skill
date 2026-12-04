@@ -13,3 +13,5 @@ When asked to test, audit, inspect or review this Flutter application:
 9. Preserve traceability from source file → feature → workflow → test case → execution → evidence → report.
 
 A handful of happy-path UI tests is not an acceptable substitute. Do not silently omit features. If the campaign cannot finish in one run, persist artifacts and report PARTIAL progress.
+
+10. For UI/UX audits, also read the bundled `vendor/anti-slop/antislop.md` and relevant skill files (`antislop-ui`, `antislop-human`, `antislop-layoutmobile`), plus `vendor/ui-review-agent/REFERENCE.md`. Apply their criteria without assuming browser-only Playwright code can inspect native Flutter widgets.
