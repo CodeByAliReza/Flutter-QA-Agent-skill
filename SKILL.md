@@ -141,7 +141,14 @@ Use synthetic data. Never guess credentials. Do not run real payments, actual pu
 
 ## 7. UI/UX and Anti-Slop quality audit
 
-Read `references/ANTI-SLOP-FLUTTER-UI-AUDIT.md` and `references/ui-ux-standards.md`.
+Read `references/ANTI-SLOP-FLUTTER-UI-AUDIT.md` and `references/ui-ux-standards.md`. Also load the bundled upstream references as needed:
+- `vendor/anti-slop/antislop.md` (core design filter)
+- `vendor/anti-slop/skills/antislop-ui/SKILL.md` (UI/visual)
+- `vendor/anti-slop/skills/antislop-human/SKILL.md` (accessibility/human factors)
+- `vendor/anti-slop/skills/antislop-layoutmobile/SKILL.md` (mobile/responsive layout)
+- `vendor/ui-review-agent/REFERENCE.md` (Flutter adaptation of deterministic UI review patterns)
+
+Apply them as audit criteria. They do not replace the source-first feature audit, and browser-specific Playwright tools from UI Review Agent must not be assumed to work on native Flutter screens.
 
 Inspect all feature screens for:
 - visual hierarchy, layout intent and consistency
