@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "app": "Example Flutter app",
+    "mode": "black-box",
+    "device": "Android emulator",
+    "android_version": "Record actual version",
+    "build": "Record actual build"
+  },
+  "tests": [
+    {
+      "id": "NAV-001",
+      "category": "navigation",
+      "title": "Open settings screen",
+      "status": "NOT_EXECUTED",
+      "actual": null,
+      "evidence": []
+    }
+  ],
+  "limitations": [
+    "Example only. Replace with actual execution evidence."
+  ]
+}
